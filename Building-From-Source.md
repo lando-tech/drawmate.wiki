@@ -14,14 +14,22 @@
 
 ## Installing Conda
 - First you will need to download conda on your local machine:
-    - navigate to ```https://www.anaconda.com/download``` and download the installer for your system.
+    - navigate to [anaconda](https://www.anaconda.com/download) and download the installer for your system.
     - I would suggest allowing ```conda``` to autostart on shell launch, as this makes it easier to run.
 
 ## Installing cmake, make, and C/C++ compiler
 - Next you will need to make sure you have ```cmake```, ```make```, and ```gcc``` or another C/C++ compiler (I used GCC, but if you're on ```macOS``` I would use clang/llvm).
-    - Example on my machine ```sudo apt install cmake make gcc``` or via ```brew install cmake make llvm``` if you're on ```macOS```.
+- Example on my machine 
+```
+sudo apt install cmake make gcc
+
+``` 
+- or if you're on ```macOS```
+```
+brew install cmake make llvm
+``` 
 - For this tutorial I'm assuming you already have a working version of Python on your system, so I won't go through that step.
-  However, if anyone reading this needs help doing so, here is a link: ```https://www.python.org/downloads/```.
+  However, if anyone reading this needs help doing so, here is a link: [download python](https://www.anaconda.com/download).
 
 ## Setting up Conda env
 - Next you will need to navigate to the source directory of the project: 
@@ -38,7 +46,7 @@ conda activate base
 ```
 - It should look something like this once its activated: 
     ***
-    !["Conda env snapshot"](./images/conda_base_env_snapshot.png "Conda base")
+    !["Conda env snapshot"](https://github.com/lando-tech/drawmate/blob/main/docs/images/conda_base_env_snapshot.png "Conda base")
     ***
 - Next run this command to activate the ```drawmate_lib``` environment:
 ```bash
@@ -50,7 +58,7 @@ conda activate drawmate_lib
 ```
 - Your shell should now look something like this:
     ***
-    !["Conda drawmate_lib env snapshot"](./images/conda_drawmate_lib_env_snapshot.png "Conda drawmate_lib")
+    !["Conda drawmate_lib env snapshot"](https://github.com/lando-tech/drawmate/blob/main/docs/images/conda_drawmate_lib_env_snapshot.png "Conda drawmate_lib")
     
 - Conda usually caches these environments, so if you ever need to reactivate it, just re-run 
 ```bash
@@ -86,7 +94,7 @@ nm -D -Ux drawmate_engine.cpython-310-x86_64-linux-gnu.so | grep PyInit_
 ```
 You should see something like this:
 ***
-!["nm inspect command"](./images/nm_so_inspect.png "nm command")
+!["nm inspect command"](https://github.com/lando-tech/drawmate/blob/main/docs/images/nm_so_inspect.png "nm command")
 ***
 - If the output of the command above displays something similar to the picture, it should indicate that the file compiled successfully and ```Python```
     should recognize it.
@@ -97,7 +105,7 @@ You should see something like this:
 drawmate_engine.cpython-310-x86_64-linux-gnu.so libdrawmate_lib.so
 ```
 - Ensure that the `python/system/arch` version matches your machine.
-- Once you have these two files, they should automatically be place in:
+- Once you have these two files, they should automatically be placed in:
 ```bash
 drawmate/src/drawmate/
 ```
